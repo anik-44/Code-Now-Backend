@@ -1,4 +1,4 @@
-import {verifyAccess} from "./jwt.js";
+import {verifyAccess} from "../utils/jwt.js";
 
 export const checkAdmin = async (req, res, next) => {
     try {

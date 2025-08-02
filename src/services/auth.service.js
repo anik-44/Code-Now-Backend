@@ -1,6 +1,6 @@
 import prisma from '../config/prisma.js';
 import bcrypt from 'bcryptjs';
-import {genAccess, genRefresh, verifyRefresh,} from "../middlewares/jwt.js";
+import {genAccess, genRefresh, verifyRefresh,} from "../utils/jwt.js";
 import redis from '../config/redis.js';
 import crypto from 'crypto';
 import {sendResetEmail} from '../utils/mail.js';

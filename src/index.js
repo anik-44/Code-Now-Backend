@@ -7,6 +7,7 @@ import errorHandler from "./middlewares/error.middleware.js";
 import path from 'path';
 import {fileURLToPath} from 'url';
 import userRouter from "./routes/user.routes.js";
+import problemRouter from "./routes/problem.routes.js";
 
 const app = express();
 
@@ -38,6 +39,7 @@ app.get('/api/health', (req, res) => {
 
 app.use("/api/auth", authRouter);
 app.use("/api/users", userRouter);
+app.use("/api/problems", problemRouter)
 
 app.use(errorHandler);
 
