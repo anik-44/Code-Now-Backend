@@ -1,4 +1,5 @@
 import axios from "axios"
+import {supportedLanguages} from "../utils/constants.js";
 
 export const getJudge0LanguageId = (language) => {
     const languageMap = {
@@ -15,10 +16,19 @@ export const pollBatchResults = async (tokens, maxRetries = 30, delay = 1000) =>
         try {
             const {data} = await axios.get(`${process.env.JUDGE0_API_URL}/submissions/batch`, {
                 params: {
-                    tokens: tokens.join(","), base64_encoded: false,
+                    tokens: tokens.join(","), base64_encoded: true,
                 }
             });
             const results = data.submissions;
+
+            // Decode result
+            for (const res of results) {
+                if (res.stdout) res.stdout = atob(res.stdout);
+                if (res.stderr) res.stderr = atob(res.stderr);
+                if (res.compile_output) res.compile_output = atob(res.compile_output);
+                if (res.message) res.message = atob(res.message);
+            }
+
             const isAllDone = results.every((res) => {
                 return res.status.id !== 1 && res.status.id !== 2
             });
@@ -36,7 +46,7 @@ export const pollBatchResults = async (tokens, maxRetries = 30, delay = 1000) =>
 };
 
 export const submitBatch = async (submissions) => {
-    const {data} = await axios.post(`${process.env.JUDGE0_API_URL}/submissions/batch?base64_encoded=false`, {
+    const {data} = await axios.post(`${process.env.JUDGE0_API_URL}/submissions/batch?base64_encoded=true`, {
         submissions
     })
     return data;
@@ -45,7 +55,7 @@ export const submitBatch = async (submissions) => {
 
 export function getLanguageName(languageId) {
     const LANGUAGE_NAMES = {
-        63: "JavaScript", 71: "Python", 62: "Java",
+        63: supportedLanguages.javascript, 71: supportedLanguages.python, 62: supportedLanguages.java,
     }
     return LANGUAGE_NAMES[languageId] || "Unknown"
 }

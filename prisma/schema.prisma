@@ -28,6 +28,7 @@ model User {
   resetTokens PasswordResetToken[]
   role        UserRole             @default(USER)
   Problem     Problem[]
+  Submission  Submission[]
 }
 
 model PasswordResetToken {
@@ -45,10 +46,10 @@ enum Difficulty {
 }
 
 model Problem {
-  id                 String     @id @default(uuid())
-  title              String
+  id                 String       @id @default(uuid())
+  title              String       @unique
   description        String
-  slug               String     @unique
+  slug               String       @unique
   difficulty         Difficulty
   tags               String[]
   examples           Json
@@ -56,8 +57,28 @@ model Problem {
   testcases          Json
   codeSnippets       Json
   referenceSolutions Json
-  createdAt          DateTime   @default(now())
-  updatedAt          DateTime   @updatedAt
-  user               User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+  user               User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId             String
+  Submission         Submission[]
+}
+
+model Submission {
+  id            String  @id @default(uuid())
+  userId        String
+  problemId     String
+  sourceCode    Json
+  language      String
+  stderr        String?
+  compileOutput String?
+  status        String
+  memory        String?
+  time          String?
+
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

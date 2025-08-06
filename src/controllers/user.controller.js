@@ -9,7 +9,7 @@ export const getUserDetails = async (req, res, next) => {
             success: true, message: 'User details retrieved successfully', data: user
         });
     } catch (error) {
-        console.log(error);
+        console.error(error);
         res.status(400).json({
             message: "User not found"
         })

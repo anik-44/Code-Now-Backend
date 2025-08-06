@@ -8,6 +8,9 @@ import path from 'path';
 import {fileURLToPath} from 'url';
 import userRouter from "./routes/user.routes.js";
 import problemRouter from "./routes/problem.routes.js";
+import submissionService from "./services/submission.service.js";
+import submissionsRouter from "./routes/submissions.routes.js";
+import executorRouter from "./routes/codeExecute.routes.js";
 
 const app = express();
 
@@ -40,13 +43,15 @@ app.get('/api/health', (req, res) => {
 app.use("/api/auth", authRouter);
 app.use("/api/users", userRouter);
 app.use("/api/problems", problemRouter)
+app.use("/api/submissions", submissionsRouter)
+app.use("/api/execute", executorRouter)
+
 
 app.use(errorHandler);
 
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
-    console.log(`🔗 Base URL: ${process.env.BASE_URL}`);
 });
 
 // Graceful shutdown

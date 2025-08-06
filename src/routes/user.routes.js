@@ -8,4 +8,5 @@ const userRouter = Router();
 userRouter.get('/profile', authMiddleware, getUserDetails);
 userRouter.put('/update', authMiddleware, updateUserDetails);
 
+
 export default userRouter;

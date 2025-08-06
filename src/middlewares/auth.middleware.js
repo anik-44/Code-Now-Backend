@@ -29,6 +29,12 @@ export const checkAdmin = async (req, res, next) => {
 export const authMiddleware = async (req, res, next) => {
     try {
         const token = req.cookies['access']
+        if (!token) {
+            return res.status(401).json({
+                success: false,
+                message: "Invalid token"
+            })
+        }
         const payload = verifyAccess(token);
         req.userId = payload.sub;
         next();

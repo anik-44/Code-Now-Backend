@@ -1,5 +1,6 @@
 import {getJudge0LanguageId, pollBatchResults, submitBatch} from "../config/judge0.js";
 import prisma from "../config/prisma.js";
+import {encodeBase64} from "../utils/helper.js";
 
 class ProblemService {
 
@@ -25,20 +26,19 @@ class ProblemService {
                     throw new Error(`Language ${language} is not supported`);
                 }
 
-                // run testCases
+                // Encode data base64(code, input, output)
                 const submissions = testcases.map(({input, output}) => ({
-                    source_code: solutionCode,
+                    source_code: encodeBase64(solutionCode),
                     language_id: languageId,
-                    stdin: input,
-                    expected_output: output,
+                    stdin: encodeBase64(input),
+                    expected_output: encodeBase64(output),
                 }));
 
                 // submission tokens arr
                 const submissionResults = await submitBatch(submissions);
-
                 const tokens = submissionResults.map((res) => res.token);
-
                 const results = await pollBatchResults(tokens);
+                console.log(results);
 
                 for (let i = 0; i < results.length; i++) {
                     const result = results[i];

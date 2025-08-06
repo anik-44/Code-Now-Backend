@@ -43,7 +43,18 @@ class AuthService {
                 throw new Error('Invalid credentials');
             }
 
-            return this.issueTokens(user.id);
+            const tokens = await this.issueTokens(user.id)
+
+            const userDetails = {
+                id: user.id,
+                email: user.email,
+                name: user.name,
+                role: user.role,
+            }
+            return {
+                tokens,
+                userDetails,
+            }
 
         } catch (error) {
             console.error(error);

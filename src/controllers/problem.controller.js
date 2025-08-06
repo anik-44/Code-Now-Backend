@@ -12,7 +12,7 @@ export const createProblemHandler = async (req, res) => {
         });
     } catch
         (error) {
-        console.log(error);
+        console.error(error);
         return res.status(500).json({
             error: error.message || "Create Problem failed",
         });
@@ -28,7 +28,7 @@ export const getProblemsHandler = async (req, res) => {
             problems: result.problems
         });
     } catch (error) {
-        console.log(error);
+        console.error(error);
         return res.status(500).json({
             error: error.message || "Get Problems failed",
         });
@@ -44,7 +44,7 @@ export const getProblemByIdHandler = async (req, res) => {
             problem: problem
         })
     } catch (error) {
-        console.log(error);
+        console.error(error);
         return res.status(500).json({
             error: error.message || "Get Problem by Id failed",
         });
@@ -61,7 +61,7 @@ export const updateProblemHandler = async (req, res) => {
             updatedProblem: updateProblem
         })
     } catch (error) {
-        console.log(error);
+        console.error(error);
         return res.status(500).json({
             success: false,
             error: error.message || "Update Problem failed",
