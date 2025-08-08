@@ -8,7 +8,6 @@ import path from 'path';
 import {fileURLToPath} from 'url';
 import userRouter from "./routes/user.routes.js";
 import problemRouter from "./routes/problem.routes.js";
-import submissionService from "./services/submission.service.js";
 import submissionsRouter from "./routes/submissions.routes.js";
 import executorRouter from "./routes/codeExecute.routes.js";
 
